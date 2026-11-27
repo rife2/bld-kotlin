@@ -19,11 +19,29 @@ package rife.bld.extension.kotlin;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class CompilerPluginTest {
+
+    private static Stream<Arguments> pluginJarNames() {
+        return Stream.of(
+                Arguments.of(CompilerPlugin.ALL_OPEN, "allopen-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.ASSIGNMENT, "assignment-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.COMPOSE, "compose-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.KOTLIN_IMPORTS_DUMPER, "kotlin-imports-dumper-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.KOTLINX_SERIALIZATION, "kotlinx-serialization-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.KOTLIN_SERIALIZATION, "kotlin-serialization-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.LOMBOK, "lombok-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.NOARG, "noarg-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.POWER_ASSERT, "power-assert-compiler-plugin.jar"),
+                Arguments.of(CompilerPlugin.SAM_WITH_RECEIVER, "sam-with-receiver-compiler-plugin.jar")
+        );
+    }
 
     @Test
     @DisplayName("Ensure the number of compiler plugins is correct")
@@ -43,24 +61,9 @@ class CompilerPluginTest {
     }
 
     @ParameterizedTest
-    @EnumSource(CompilerPlugin.class)
+    @MethodSource("pluginJarNames")
     @DisplayName("Verify the JAR file name for each compiler plugin")
-    void testPluginJarFileName(CompilerPlugin plugin) {
-        switch (plugin) {
-            case ALL_OPEN -> assertThat(plugin.getJar()).isEqualTo("allopen-compiler-plugin.jar");
-            case ASSIGNMENT -> assertThat(plugin.getJar()).isEqualTo("assignment-compiler-plugin.jar");
-            case COMPOSE -> assertThat(plugin.getJar()).isEqualTo("compose-compiler-plugin.jar");
-            case KOTLIN_IMPORTS_DUMPER ->
-                    assertThat(plugin.getJar()).isEqualTo("kotlin-imports-dumper-compiler-plugin.jar");
-            case KOTLINX_SERIALIZATION ->
-                    assertThat(plugin.getJar()).isEqualTo("kotlinx-serialization-compiler-plugin.jar");
-            case KOTLIN_SERIALIZATION ->
-                    assertThat(plugin.getJar()).isEqualTo("kotlin-serialization-compiler-plugin.jar");
-            case LOMBOK -> assertThat(plugin.getJar()).isEqualTo("lombok-compiler-plugin.jar");
-            case NOARG -> assertThat(plugin.getJar()).isEqualTo("noarg-compiler-plugin.jar");
-            case POWER_ASSERT -> assertThat(plugin.getJar()).isEqualTo("power-assert-compiler-plugin.jar");
-            case SAM_WITH_RECEIVER -> assertThat(plugin.getJar()).isEqualTo("sam-with-receiver-compiler-plugin.jar");
-            default -> throw new IllegalStateException("Unhandled plugin in test: " + plugin);
-        }
+    void testPluginJarFileName(CompilerPlugin plugin, String expectedJar) {
+        assertThat(plugin.getJar()).isEqualTo(expectedJar);
     }
 }

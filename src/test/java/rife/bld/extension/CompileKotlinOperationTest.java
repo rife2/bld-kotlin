@@ -292,6 +292,7 @@ class CompileKotlinOperationTest {
     class ExecuteTests {
 
         @Test
+        @SuppressWarnings("PMD.ControlFlowInTest")
         void execute() throws Exception {
             var buildDir = new File(tmpDir, "build");
             var mainDir = new File(buildDir, "main");
@@ -1165,6 +1166,7 @@ class CompileKotlinOperationTest {
 
         @Test
         @DisplayName("execute with explicit version downloads into the sandbox")
+        @SuppressWarnings("PMD.ControlFlowInTest")
         void executeWithExplicitVersion(@TempDir Path tempDir) throws Exception {
             var buildDir = new File(tempDir.toFile(), "build");
             var mainDir = new File(buildDir, "main");

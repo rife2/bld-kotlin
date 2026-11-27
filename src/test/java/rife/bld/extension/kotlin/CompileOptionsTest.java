@@ -171,6 +171,7 @@ class CompileOptionsTest {
         }
 
         @Test
+        @SuppressWarnings("PMD.ControlFlowInTest")
         void argsCollections() {
             var advanceOptions = List.of("-Xoption1", "option=2");
             var argFile = List.of(new File("arg1.txt"), new File("arg2.txt"));
@@ -358,6 +359,7 @@ class CompileOptionsTest {
 
         @Test
         @EnabledOnOs(OS.LINUX)
+        @SuppressWarnings("PMD.ControlFlowInTest")
         void checkAllParams() throws IOException {
             var args = Files.readAllLines(Paths.get("src", "test", "resources", "kotlinc-args.txt"));
 
