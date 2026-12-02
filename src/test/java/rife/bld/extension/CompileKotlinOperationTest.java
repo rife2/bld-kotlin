@@ -1183,7 +1183,7 @@ class CompileKotlinOperationTest {
             var project = sharedProject();
             var sandboxKotlinc = sandboxKotlinc(project);
 
-            var requested = "2.4.20";
+            var requested = "2.4.21";
             var op = new CompileKotlinOperation()
                     .fromProject(project)
                     .useDownloadedKotlin()
@@ -1235,7 +1235,7 @@ class CompileKotlinOperationTest {
             var project = sharedProject();
             var sandboxKotlinc = sandboxKotlinc(project);
 
-            var requested = "2.4.20";
+            var requested = "2.4.21";
 
             // Intentionally omit useDownloadedKotlin(true): an explicit version is
             // itself sufficient to skip KOTLIN_HOME/PATH and force the download.
@@ -1581,8 +1581,8 @@ class CompileKotlinOperationTest {
         @Test
         void defaultVersion() {
             assertThat(CompileKotlinOperation.KOTLIN_VERSION)
-                    .as("default KOTLIN_VERSION should be 2.4.21")
-                    .isEqualTo(new VersionNumber(2, 4, 21));
+                    .as("default KOTLIN_VERSION should be 2.5.0")
+                    .isEqualTo(new VersionNumber(2, 5, 0));
         }
 
         @Test

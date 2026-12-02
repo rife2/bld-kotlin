@@ -56,9 +56,9 @@ public class CompileKotlinOperation extends AbstractOperation<CompileKotlinOpera
     /**
      * The default Kotlin version.
      * <p>
-     * Currently: {@code 2.4.21}
+     * Currently: {@code 2.5.0}
      */
-    public static final Version KOTLIN_VERSION = new VersionNumber(2, 4, 21);
+    public static final Version KOTLIN_VERSION = new VersionNumber(2, 5, 0);
     private static final String KOTLIN_COMPILER = "kotlinc";
     private static final String KOTLIN_COMPILER_EXE = KOTLIN_COMPILER + (SystemTools.isWindows() ? ".bat" : "");
     private static final String KOTLIN_RELEASES_URL =

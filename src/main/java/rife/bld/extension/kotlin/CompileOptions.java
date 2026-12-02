@@ -740,7 +740,7 @@ public class CompileOptions {
     /**
      * Specify the target version of the generated JVM bytecode.
      * <p>
-     * Possible values are 1.8, 9, 10, ..., 23. The default value is 1.8.
+     * Possible values are 1.8, 9, 10, ..., 28. The default value is 1.8.
      *
      * @param target the target version
      * @return this operation instance
