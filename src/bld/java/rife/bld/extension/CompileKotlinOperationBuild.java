@@ -36,7 +36,7 @@ public class CompileKotlinOperationBuild extends Project {
     public CompileKotlinOperationBuild() {
         pkg = "rife.bld.extension";
         name = "bld-kotlin";
-        version = version(1, 4, 0, "SNAPSHOT");
+        version = version(1, 4, 0);
 
         javaRelease = 17;
 
